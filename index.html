@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Vidyashree — Java & Web Developer</title>
+<meta name="description" content="Vidyashree Metri — Java, DSA and Web Development portfolio">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root{
+ --ink:#342f38;--muted:#77717b;--pink:#ff9fc0;--pink2:#ffd9e6;--rose:#ff6f9d;
+ --lav:#b8a7ff;--lav2:#eeeaff;--cream:#fffaf4;--green:#b8dfc0;
+ --card:#ffffffcc;--line:#eadfe5;--shadow:0 22px 60px rgba(90,62,78,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Nunito","DM Sans",sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.32;background-image:radial-gradient(#e7dce3 1px,transparent 1px);background-size:20px 20px}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.cursor{position:fixed;width:18px;height:18px;border:2px solid var(--rose);border-radius:50%;pointer-events:none;z-index:99;transform:translate(-50%,-50%);transition:.08s;mix-blend-mode:multiply}
+.sakura{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.petals{position:absolute;width:15px;height:11px;background:var(--pink);border-radius:100% 0 100% 0;opacity:.55;animation:fall linear infinite}
+.p1{left:8%;top:-20px;animation-duration:12s}.p2{left:28%;top:-30px;animation-duration:15s;animation-delay:2s}.p3{left:62%;top:-20px;animation-duration:13s;animation-delay:4s}.p4{left:87%;top:-40px;animation-duration:17s;animation-delay:1s}
+@keyframes fall{to{transform:translate(80px,110vh) rotate(420deg)}}
+header{position:sticky;top:12px;z-index:20;max-width:1120px;margin:12px auto 0;padding:12px 15px 12px 20px;background:#fff9;border:1px solid #fff;box-shadow:0 10px 35px #8d687e14;backdrop-filter:blur(18px);border-radius:22px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px}.logo-mark{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--pink),var(--lav));display:grid;place-items:center;color:#fff;font-size:17px;box-shadow:0 8px 18px #ff9fc033}.logo small{display:block;font-size:8px;letter-spacing:.12em;color:#9c929a;text-transform:uppercase}
+nav{display:flex;gap:23px}nav a{font-size:11px;font-weight:700;color:#807782;transition:.2s}nav a:hover,nav a.active{color:var(--rose)}
+.resume{font-size:11px;font-weight:800;background:var(--ink);color:#fff;padding:10px 15px;border-radius:12px}.resume span{color:var(--pink)}
+#menu{display:none;border:0;background:none;font-size:22px;color:var(--ink)}
+
+main{max-width:1120px;margin:auto}
+.hero{min-height:calc(100vh - 100px);display:grid;grid-template-columns:1fr .9fr;align-items:center;gap:50px;padding:70px 28px 90px}
+.sticker{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:10px;font-weight:800;color:#8c7f88;box-shadow:0 8px 25px #8d687e0b}.sticker b{color:var(--rose)}
+.hello{font-size:17px;margin-top:25px;color:#8a8189}
+h1{font:800 clamp(62px,8vw,100px)/.88 "Nunito";letter-spacing:-5px;margin:6px 0 25px}h1 span{color:var(--rose)}h1 em{font-style:normal;color:var(--lav)}
+.hero p.desc{max-width:540px;font-size:15px;line-height:1.8;color:var(--muted)}.hero p.desc strong{color:var(--ink)}
+.actions{display:flex;gap:10px;margin-top:28px}.btn{padding:12px 17px;border-radius:13px;font-size:11px;font-weight:800}.btn-main{background:var(--rose);color:#fff;box-shadow:0 12px 25px #ff6f9d2e}.btn-soft{background:#fff;border:1px solid var(--line)}
+.hero-meta{display:flex;gap:25px;margin-top:35px}.hero-meta div{padding-left:11px;border-left:2px solid var(--pink2)}.hero-meta b{font:700 15px "Space Grotesk";display:block}.hero-meta small{font-size:9px;color:#99909a}
+.hero-art{position:relative;height:520px;display:grid;place-items:center}
+.blob{position:absolute;width:410px;height:410px;background:linear-gradient(145deg,#ffe5ee,#eee9ff);border-radius:53% 47% 57% 43%/43% 55% 45% 57%;transform:rotate(-8deg);box-shadow:inset 0 0 50px #fff}
+.profile{position:relative;z-index:2;width:300px;background:#fff;border:8px solid #fff;border-radius:34px;padding:12px;box-shadow:var(--shadow);transform:rotate(3deg);transition:.4s}.profile:hover{transform:rotate(0) translateY(-8px)}
+.avatar{height:255px;border-radius:25px;background:linear-gradient(145deg,#ffe0eb,#e9e4ff);display:grid;place-items:center;position:relative;overflow:hidden}
+.avatar:before{content:"";position:absolute;width:180px;height:180px;background:#fff4;border-radius:50%;top:-35px;right:-25px}
+.avatar .face{font-size:92px;filter:drop-shadow(0 12px 10px #8c728020)}
+.profile h2{font:800 21px "Nunito";margin:14px 4px 0}.profile p{font-size:10px;color:#8c838c;margin:2px 4px 12px}.mini{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding-top:12px}.mini div{text-align:center}.mini b{font:700 13px "Space Grotesk";display:block}.mini small{font-size:8px;color:#aaa1a8}
+.badge{position:absolute;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:14px;padding:9px 12px;font-size:10px;font-weight:800;z-index:4}.b1{top:72px;left:20px;color:#e879a0;transform:rotate(-7deg)}.b2{right:5px;top:145px;color:#8e7ce0;transform:rotate(7deg)}.b3{bottom:72px;left:40px;color:#72a67d;transform:rotate(5deg)}.heart{color:var(--rose);font-size:13px}
+.section{padding:105px 28px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:42px}.eyebrow{font-size:9px;font-weight:800;letter-spacing:.15em;color:var(--rose);text-transform:uppercase}.section h2{font:800 clamp(38px,5vw,62px)/1 "Nunito";letter-spacing:-2.5px;margin-top:9px}.section h2 span{color:var(--lav)}.section-note{font-size:12px;color:var(--muted);max-width:300px;line-height:1.7}
+.bento{display:grid;grid-template-columns:1.35fr .8fr .8fr;gap:15px}.card{background:var(--card);border:1px solid #fff;border-radius:25px;box-shadow:var(--shadow);overflow:hidden}.featured{grid-row:span 2;min-height:510px;padding:29px;position:relative;background:linear-gradient(145deg,#fff,#fff6f9)}.card-top{display:flex;justify-content:space-between;color:#aaa0a8;font-size:9px;font-weight:800;letter-spacing:.1em}.card-top b{color:var(--rose)}.featured h3{font:800 38px "Nunito";margin-top:70px}.featured p{max-width:450px;color:var(--muted);font-size:12px;line-height:1.8;margin:8px 0 17px}.tags{display:flex;gap:5px;flex-wrap:wrap}.tags i{font-style:normal;font-size:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 8px;color:#817883}.project-link{display:inline-block;margin-top:20px;font-size:10px;color:var(--rose);font-weight:800}.web-window{position:absolute;right:28px;bottom:25px;width:70%;height:190px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 40px #9e70891c;transform:rotate(-3deg);padding:13px}.web-top{display:flex;gap:4px;border-bottom:1px solid #f1e7eb;padding-bottom:9px}.web-top i{width:6px;height:6px;border-radius:50%;background:var(--pink)}.web-body{display:grid;grid-template-columns:50px 1fr;gap:12px;padding-top:12px}.web-side{background:#f8edf2;border-radius:9px}.web-main{display:grid;grid-template-columns:1fr 1fr;gap:8px}.web-item{background:#f8f7fb;border-radius:9px;min-height:55px}.web-item:first-child{background:#ffe5ee}.small-card{padding:24px;min-height:245px}.small-card h3{font:800 22px "Nunito";margin:25px 0 7px}.small-card p{font-size:11px;color:var(--muted);line-height:1.7}.small-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--lav2);color:#8876dd;font-size:19px}.java-card{background:#fff9fb}.java-card .small-icon{background:#ffe6ef;color:var(--rose)}.iot-card .small-icon{background:#eaf6ec;color:#70a77b}
+
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:15px}.skill-card{background:#fff;border:1px solid var(--line);border-radius:23px;padding:25px;box-shadow:0 15px 40px #8d687e0b}.skill-card h3{font:800 24px "Nunito"}.skill-card p{font-size:10px;color:var(--muted);margin:5px 0 20px}.bar{height:7px;background:#f3edf0;border-radius:9px;overflow:hidden}.bar span{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--pink),var(--lav))}.skill-card small{font-size:8px;color:#aaa1a8;display:block;margin-top:7px}.stack{grid-column:span 2;display:grid;grid-template-columns:repeat(4,1fr);padding:0;overflow:hidden}.stack div{padding:19px;border-right:1px solid var(--line)}.stack div:last-child{border:0}.stack b{font-size:11px;display:block}.stack span{font-size:9px;color:var(--muted);line-height:1.6}
+
+.journey{background:#fff;border-radius:30px;margin:20px 28px;box-shadow:var(--shadow);max-width:1064px}.timeline{border-top:1px solid var(--line)}.time{display:grid;grid-template-columns:145px 1fr;padding:25px 0;border-bottom:1px solid var(--line);gap:25px}.time:last-child{border:0}.time .year{font-size:10px;color:var(--rose);font-weight:800}.time h3{font:800 19px "Nunito";margin:4px 0}.time p{font-size:11px;color:var(--muted);max-width:650px}.pill{display:inline-block;margin-top:8px;font-size:8px;padding:4px 8px;border-radius:999px;background:var(--lav2);color:#7f70ce}
+
+.why{display:grid;grid-template-columns:1fr 1fr;gap:15px}.why-main{background:linear-gradient(145deg,#fff0f5,#f1edff);border-radius:25px;padding:35px;min-height:300px}.why-main h2{font:800 42px "Nunito";letter-spacing:-2px;margin-top:20px}.why-main h2 span{color:var(--rose)}.reason{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:9px;font-size:11px}.reason b{color:var(--rose);margin-right:10px}
+.contact{padding:105px 28px 80px;text-align:center}.contact-box{background:#fff;border:1px solid var(--line);border-radius:30px;padding:60px 30px;box-shadow:var(--shadow);position:relative;overflow:hidden}.contact-box:before{content:"🌸";position:absolute;font-size:150px;opacity:.06;left:5%;top:-35px}.contact-box h2{font:800 clamp(40px,6vw,70px) "Nunito";letter-spacing:-3px;margin:15px 0}.contact-box h2 span{color:var(--rose)}.contact-box p{font-size:12px;color:var(--muted);max-width:500px;margin:0 auto 25px}.email{font:800 16px "Space Grotesk";color:#6f6170;border-bottom:2px solid var(--pink2);padding-bottom:6px}.email:hover{color:var(--rose)}.social{display:flex;justify-content:center;gap:25px;margin-top:25px}.social a{font-size:10px;font-weight:800;color:#8d828c}.social a:hover{color:var(--rose)}
+footer{max-width:1064px;margin:auto;border-top:1px solid var(--line);padding:20px 0 30px;display:flex;justify-content:space-between;color:#aaa0a8;font-size:9px}
+
+@media(max-width:850px){nav{gap:12px}.hero{grid-template-columns:1fr}.hero-art{order:-1;height:430px}.bento{grid-template-columns:1fr 1fr}.featured{grid-column:span 2;grid-row:auto}.web-window{width:65%}.skills{grid-template-columns:1fr}.stack{grid-column:span 1}.stack{grid-template-columns:1fr 1fr}.stack div:nth-child(2){border-right:0}.stack div{border-bottom:1px solid var(--line)}.why{grid-template-columns:1fr}}
+@media(max-width:620px){header{top:6px;margin-top:6px;padding:10px 12px}.logo small{display:none}nav{display:none;position:absolute;top:58px;left:10px;right:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;flex-direction:column;box-shadow:var(--shadow)}nav.open{display:flex}#menu{display:block}.resume{display:none}.hero{padding:55px 20px 70px}.hero h1{font-size:67px}.hero-art{height:390px}.blob{width:315px;height:315px}.profile{width:250px}.avatar{height:205px}.badge{display:none}.section{padding:80px 20px}.section-head{display:block}.section-note{margin-top:15px}.bento{grid-template-columns:1fr}.featured{grid-column:span 1;min-height:490px}.web-window{width:82%;right:9%;height:160px}.small-card{min-height:200px}.journey{margin:10px 20px}.time{grid-template-columns:1fr;gap:8px}.contact{padding:80px 20px 55px}.email{font-size:12px}footer{margin:0 20px;display:block}footer span{display:block;margin-bottom:7px}.cursor{display:none}}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="sakura"><i class="petals p1"></i><i class="petals p2"></i><i class="petals p3"></i><i class="petals p4"></i></div>
+
+<header>
+<a class="logo" href="#home"><span class="logo-mark">VM</span><span>Vidyashree<small>Java × Web</small></span></a>
+<nav id="nav"><a class="active" href="#home">Home</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a></nav>
+<a class="resume" href="resume.pdf" target="_blank">Resume <span>♡</span></a><button id="menu">☰</button>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div>
+<div class="sticker"><b>✿</b> CSE STUDENT · JAVA DEVELOPER</div>
+<p class="hello">Hello, I'm</p>
+<h1>Vidyashree<br><span>Metri.</span> ♡</h1>
+<p class="desc">I love turning <strong>logic into code</strong>, practicing DSA with Java, and creating web projects that feel simple, useful and a little bit delightful.</p>
+<div class="actions"><a class="btn btn-main" href="#work">See my projects →</a><a class="btn btn-soft" href="#contact">Say hello ♡</a></div>
+<div class="hero-meta"><div><b>Java</b><small>main language</small></div><div><b>DSA</b><small>focus area</small></div><div><b>Web</b><small>project world</small></div></div>
+</div>
+<div class="hero-art">
+<div class="blob"></div>
+<div class="profile"><div class="avatar"><div class="face">👩🏻‍💻</div></div><h2>Vidyashree Metri</h2><p>Java Developer · Web Developer</p><div class="mini"><div><b>7.9</b><small>CGPA</small></div><div><b>03+</b><small>Projects</small></div><div><b>∞</b><small>Learning</small></div></div></div>
+<div class="badge b1">☕ Java</div><div class="badge b2">♡ DSA</div><div class="badge b3">✿ Web Dev</div>
+</div>
+</section>
+
+<section class="section" id="work">
+<div class="section-head"><div><div class="eyebrow">02 / MY WORK</div><h2>Little projects,<br><span>big ideas.</span></h2></div><p class="section-note">Web development gets the spotlight here — because I enjoy seeing an idea become something people can actually use.</p></div>
+<div class="bento">
+<article class="card featured"><div class="card-top"><span>FEATURED PROJECT</span><b>01 / 03</b></div><h3>Quick Bite 🍜</h3><p>A full-stack food ordering web application with a smooth flow from browsing restaurants and menus to cart and order management.</p><div class="tags"><i>React.js</i><i>Node.js</i><i>Express.js</i><i>MongoDB</i></div><a class="project-link" href="https://github.com/vidyashreemetri70-jpg" target="_blank">View on GitHub →</a>
+<div class="web-window"><div class="web-top"><i></i><i></i><i></i></div><div class="web-body"><div class="web-side"></div><div class="web-main"><div class="web-item"></div><div class="web-item"></div><div class="web-item"></div><div class="web-item"></div></div></div></div></article>
+<article class="card small-card java-card"><div class="small-icon">☕</div><h3>Ambulance Routing</h3><p>Emergency response concept using Java and Spring Boot to improve routing and tracking.</p><div class="tags"><i>Java</i><i>Spring Boot</i><i>MySQL</i></div></article>
+<article class="card small-card iot-card"><div class="small-icon">☁</div><h3>Air Pollution Detector</h3><p>IoT monitoring project using Arduino and MQ-135 sensor readings.</p><div class="tags"><i>Arduino</i><i>IoT</i></div></article>
+</div>
+</section>
+
+<section class="section" id="skills">
+<div class="section-head"><div><div class="eyebrow">03 / MY TOOLBOX</div><h2>Code with logic.<br><span>Build with feeling.</span></h2></div><p class="section-note">Java and DSA are at the center of my learning path. Web development is where I put those skills into practice.</p></div>
+<div class="skills">
+<div class="skill-card"><h3>☕ Java</h3><p>Core Java · OOP · Collections · Problem Solving</p><div class="bar"><span style="width:88%"></span></div><small>Primary language</small></div>
+<div class="skill-card"><h3>♡ DSA</h3><p>Arrays · Strings · Loops · Searching · Sorting · Algorithms</p><div class="bar"><span style="width:82%"></span></div><small>Active practice</small></div>
+<div class="skill-card stack"><div><b>Frontend</b><span>HTML · CSS · JavaScript · React.js</span></div><div><b>Backend</b><span>Node.js · Express.js · Spring Boot</span></div><div><b>Database</b><span>MySQL · MongoDB</span></div><div><b>Tools</b><span>GitHub · VS Code · Figma</span></div></div>
+</div>
+</section>
+
+<section class="section journey" id="journey">
+<div class="section-head"><div><div class="eyebrow">04 / MY JOURNEY</div><h2>Growing one step<br><span>at a time. ✿</span></h2></div></div>
+<div class="timeline">
+<div class="time"><span class="year">2022 — PRESENT</span><div><div class="eyebrow">EDUCATION</div><h3>B.E. Computer Science & Engineering</h3><p>Atria Institute of Technology · Bengaluru</p><span class="pill">CGPA 7.9</span></div></div>
+<div class="time"><span class="year">2024</span><div><div class="eyebrow">ACHIEVEMENT</div><h3>NSS Volunteer</h3><p>Accommodation Department Volunteer — SRISHTI 2024 State Level Project Exhibition & Competition.</p></div></div>
+<div class="time"><span class="year">NOW ♡</span><div><div class="eyebrow">CURRENT FOCUS</div><h3>Java + DSA + Web Development</h3><p>Strengthening problem-solving fundamentals and building practical software projects for professional opportunities.</p></div></div>
+</div>
+</section>
+
+<section class="section">
+<div class="why"><div class="why-main"><div class="eyebrow">WHY ME?</div><h2>Curious mind.<br><span>Consistent builder.</span></h2></div><div><div class="reason"><b>01</b>I enjoy solving problems, not just writing code.</div><div class="reason"><b>02</b>I turn concepts into practical projects.</div><div class="reason"><b>03</b>I'm actively improving my Java and DSA skills.</div><div class="reason"><b>04</b>I care about clean and usable interfaces.</div></div></div>
+</section>
+
+<section class="contact" id="contact"><div class="contact-box"><div class="eyebrow">05 / LET'S CONNECT</div><h2>Let's create something <span>lovely.</span> ♡</h2><p>Open to internships, entry-level opportunities, projects and meaningful conversations around technology.</p><a class="email" href="mailto:vidyashreemetri70@gmail.com">vidyashreemetri70@gmail.com ↗</a><div class="social"><a href="https://www.linkedin.com/in/vidyashree-metri-362308327" target="_blank">LinkedIn ↗</a><a href="https://github.com/vidyashreemetri70-jpg" target="_blank">GitHub ↗</a><a href="resume.pdf" target="_blank">Resume ↗</a></div></div></section>
+</main>
+<footer><span>© <span id="year"></span> Vidyashree Metri ♡</span><span>Made with Java, curiosity & a little sparkle ✿</span></footer>
+
+<script>
+const nav=document.getElementById('nav'),menu=document.getElementById('menu');
+menu.onclick=()=>nav.classList.toggle('open');
+document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));
+document.getElementById('year').textContent=new Date().getFullYear();
+const links=[...document.querySelectorAll('nav a')],sections=[...document.querySelectorAll('main section[id]')];
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -50% 0px'}).observe;
+sections.forEach(s=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -50% 0px'}).observe(s));
+const cursor=document.getElementById('cursor');
+document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px'});
+document.querySelectorAll('a,.btn,.card,.profile').forEach(el=>{el.addEventListener('mouseenter',()=>cursor.style.transform='translate(-50%,-50%) scale(1.7)');el.addEventListener('mouseleave',()=>cursor.style.transform='translate(-50%,-50%) scale(1)')});
+</script>
+</body>
+</html>
